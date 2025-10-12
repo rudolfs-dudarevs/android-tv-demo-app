@@ -1,0 +1,199 @@
+{
+  "items": [
+    {
+      "id": "bbb-hls-01",
+      "title": "Big Buck Bunny 1",
+      "description": "Short animated film used as a demo stream.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "duration": 596
+    },
+    {
+      "id": "sintel-mp4-01",
+      "title": "Sintel 1",
+      "description": "Open movie — MP4 fallback.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+      "duration": 888
+    },
+    {
+      "id": "tears-hls-01",
+      "title": "Tears of Steel 1",
+      "description": "Open movie — HLS stream.",
+      "thumbnail": "https://i.imgur.com/A5XB3Oo.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/tears-of-steel/playlist.m3u8",
+      "duration": 734
+    },
+    {
+      "id": "elephants-mp4-01",
+      "title": "Elephant Dream 1",
+      "description": "Open movie — MP4 demo.",
+      "thumbnail": "https://i.imgur.com/SqyT0TO.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      "duration": 653
+    },
+    {
+      "id": "bbb-mp4-01",
+      "title": "Big Buck Bunny 2",
+      "description": "MP4 fallback of BBB.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "duration": 596
+    },
+    {
+      "id": "joyrides-mp4-01",
+      "title": "For Bigger Joyrides 1",
+      "description": "Short demo clip.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+      "duration": 75
+    },
+
+    {
+      "id": "bbb-hls-02",
+      "title": "Big Buck Bunny 3",
+      "description": "Short animated film used as a demo stream.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "duration": 596
+    },
+    {
+      "id": "sintel-mp4-02",
+      "title": "Sintel 2",
+      "description": "Open movie — MP4 fallback.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+      "duration": 888
+    },
+    {
+      "id": "tears-hls-02",
+      "title": "Tears of Steel 2",
+      "description": "Open movie — HLS stream.",
+      "thumbnail": "https://i.imgur.com/A5XB3Oo.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/tears-of-steel/playlist.m3u8",
+      "duration": 734
+    },
+    {
+      "id": "elephants-mp4-02",
+      "title": "Elephant Dream 2",
+      "description": "Open movie — MP4 demo.",
+      "thumbnail": "https://i.imgur.com/SqyT0TO.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      "duration": 653
+    },
+    {
+      "id": "bbb-mp4-02",
+      "title": "Big Buck Bunny 4",
+      "description": "MP4 fallback of BBB.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "duration": 596
+    },
+    {
+      "id": "joyrides-mp4-02",
+      "title": "For Bigger Joyrides 2",
+      "description": "Short demo clip.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+      "duration": 75
+    },
+
+    {
+      "id": "bbb-hls-03",
+      "title": "Big Buck Bunny 5",
+      "description": "Short animated film used as a demo stream.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "duration": 596
+    },
+    {
+      "id": "sintel-mp4-03",
+      "title": "Sintel 3",
+      "description": "Open movie — MP4 fallback.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+      "duration": 888
+    },
+    {
+      "id": "tears-hls-03",
+      "title": "Tears of Steel 3",
+      "description": "Open movie — HLS stream.",
+      "thumbnail": "https://i.imgur.com/A5XB3Oo.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/tears-of-steel/playlist.m3u8",
+      "duration": 734
+    },
+    {
+      "id": "elephants-mp4-03",
+      "title": "Elephant Dream 3",
+      "description": "Open movie — MP4 demo.",
+      "thumbnail": "https://i.imgur.com/SqyT0TO.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      "duration": 653
+    },
+    {
+      "id": "bbb-mp4-03",
+      "title": "Big Buck Bunny 6",
+      "description": "MP4 fallback of BBB.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "duration": 596
+    },
+    {
+      "id": "joyrides-mp4-03",
+      "title": "For Bigger Joyrides 3",
+      "description": "Short demo clip.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+      "duration": 75
+    },
+
+    {
+      "id": "bbb-hls-04",
+      "title": "Big Buck Bunny 7",
+      "description": "Short animated film used as a demo stream.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "duration": 596
+    },
+    {
+      "id": "sintel-mp4-04",
+      "title": "Sintel 4",
+      "description": "Open movie — MP4 fallback.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+      "duration": 888
+    },
+    {
+      "id": "tears-hls-04",
+      "title": "Tears of Steel 4",
+      "description": "Open movie — HLS stream.",
+      "thumbnail": "https://i.imgur.com/A5XB3Oo.jpeg",
+      "streamUrl": "https://test-streams.mux.dev/tears-of-steel/playlist.m3u8",
+      "duration": 734
+    },
+    {
+      "id": "elephants-mp4-04",
+      "title": "Elephant Dream 4",
+      "description": "Open movie — MP4 demo.",
+      "thumbnail": "https://i.imgur.com/SqyT0TO.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      "duration": 653
+    },
+    {
+      "id": "bbb-mp4-04",
+      "title": "Big Buck Bunny 8",
+      "description": "MP4 fallback of BBB.",
+      "thumbnail": "https://i.imgur.com/jGB9ylS.jpeg",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "duration": 596
+    },
+    {
+      "id": "joyrides-mp4-04",
+      "title": "For Bigger Joyrides 4",
+      "description": "Short demo clip.",
+      "thumbnail": "https://i.imgur.com/DvpvklR.png",
+      "streamUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+      "duration": 75
+    }
+  ]
+}
