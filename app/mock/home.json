@@ -1,0 +1,8 @@
+{
+  "sections": [
+    { "key": "s1", "title": "Trending Now" },
+    { "key": "s3", "title": "Top Picks" },
+    { "key": "s4", "title": "New Releases" },
+    { "key": "s5", "title": "Watch Again" }
+  ]
+}

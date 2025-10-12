@@ -1,5 +1,14 @@
 {
   "extends": "@react-native/typescript-config",
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["**/node_modules", "**/Pods"]
+  "exclude": ["**/node_modules", "**/Pods"],
+  "compilerOptions": {
+    "paths": {
+      "@features/*": ["./app/features/*"],
+      "@domain/*": ["./app/types/*"],
+      "@theme/*": ["./app/theme/*"],
+      "@lib/*": ["./app/lib/*"],
+      "@mock/*": ["./app/mock/*"]
+    }
+  }
 }
