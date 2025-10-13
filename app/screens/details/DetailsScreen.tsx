@@ -7,12 +7,13 @@ import type { RootNavParams } from '@domain/navigation';
 import { colors } from '@theme/colors';
 import { typography } from '@theme/typography';
 import { Button } from '@ui/button';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 type DetailsRoute = RouteProp<RootNavParams, 'Details'>;
 
 export function DetailsScreen() {
   const { params } = useRoute<DetailsRoute>();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootNavParams>>();
 
   const { item } = params;
 
@@ -46,8 +47,7 @@ export function DetailsScreen() {
           <Button
             label="Play"
             onPress={() => {
-              // TODO: navigate to a player
-              console.log('DetailsScreen: play - ', item.streamUrl);
+              navigation.navigate('Player', { item });
             }}
           />
           <Button label="Back" onPress={() => navigation.goBack()} />
