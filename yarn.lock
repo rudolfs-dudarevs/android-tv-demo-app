@@ -2880,6 +2880,7 @@ __metadata:
     react-native-linear-gradient: ^2.8.3
     react-native-safe-area-context: ^5.6.1
     react-native-screens: ^4.16.0
+    react-native-video: ^6.17.0
     react-test-renderer: 19.1.1
     typescript: ^5.9.3
   languageName: unknown
@@ -7887,6 +7888,16 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 71bebbead1d8f886b80b70cf9d69b0179e035fb425fae84fbcbb2930167220cb90c2ee70b26d3fd94f940fa3e6ce325b0ec2e283d039d5abb29bf6898c58e485
+  languageName: node
+  linkType: hard
+
+"react-native-video@npm:^6.17.0":
+  version: 6.17.0
+  resolution: "react-native-video@npm:6.17.0"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 36cb907b9d96aabe5878214a3be3d1b70fdc504e5e8f9276d892a8e76dc8cfc98c48223ea99b5e1f70e5da547a0047b9a82d9406bd3996897ff421a52ea98656
   languageName: node
   linkType: hard
 
