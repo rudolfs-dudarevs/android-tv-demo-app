@@ -8,7 +8,8 @@
       "@domain/*": ["./app/types/*"],
       "@theme/*": ["./app/theme/*"],
       "@lib/*": ["./app/lib/*"],
-      "@mock/*": ["./app/mock/*"]
+      "@mock/*": ["./app/mock/*"],
+      "@ui/*": ["./app/ui/*"]
     }
   }
 }

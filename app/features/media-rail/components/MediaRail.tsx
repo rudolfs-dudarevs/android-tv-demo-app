@@ -12,6 +12,9 @@ import { MediaItem } from '@domain/media';
 import { fetchMediaItems } from '../api';
 import { colors } from '@theme/colors';
 import { typography } from '@theme/typography';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootNavParams } from '@domain/navigation';
 
 type Props = {
   title: string;
@@ -20,6 +23,8 @@ type Props = {
 
 export default function MediaRail({ title, onRowFocus }: Props) {
   const listRef = useRef<FlatList<MediaItem>>(null);
+  const navigation = useNavigation<NativeStackNavigationProp<RootNavParams>>();
+
   const [mediaItems, setMediaItems] = React.useState<MediaItem[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -79,9 +84,9 @@ export default function MediaRail({ title, onRowFocus }: Props) {
             item={item}
             onFocused={() => {
               scrollToIndex(index);
-              onRowFocus?.();
+              onRowFocus();
             }}
-            onPress={() => console.log('MediaRail: open', item.title)}
+            onPress={() => navigation.navigate('Details', { item })}
           />
         )}
       />

@@ -11,6 +11,7 @@ module.exports = {
           '@theme': './app/theme',
           '@lib': './app/lib',
           '@mock': './app/mock',
+          '@ui': './app/ui',
         },
         extensions: ['.ts', '.tsx', '.json'],
       },

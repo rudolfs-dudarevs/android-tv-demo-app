@@ -46,9 +46,9 @@ export default function ContentCard({ item, onFocused, onPress }: Props) {
       }}
       onBlur={() => setFocused(false)}
       onPress={onPress}
-      style={[styles.frame]}
+      style={[styles.container]}
     >
-      <Animated.View style={[styles.cardInner, { transform: [{ scale }] }]}>
+      <Animated.View style={[styles.content, { transform: [{ scale }] }]}>
         <ImageBackground
           source={{ uri: item.thumbnail }}
           resizeMode="cover"
@@ -61,12 +61,12 @@ export default function ContentCard({ item, onFocused, onPress }: Props) {
         >
           <LinearGradient
             colors={gradientStyle}
-            locations={[0, 1]}
+            locations={[0, 0.2, 0.5, 1]}
             start={{ x: 0, y: 0 }}
             end={{ x: 0, y: 1 }}
             style={styles.gradient}
           />
-          <Text style={styles.titleOver} numberOfLines={1}>
+          <Text numberOfLines={3} ellipsizeMode="tail" style={styles.title}>
             {item.title}
           </Text>
         </ImageBackground>
@@ -75,10 +75,15 @@ export default function ContentCard({ item, onFocused, onPress }: Props) {
   );
 }
 
-const gradientStyle = ['rgba(0,0,0,0)', 'rgba(0,0,0,0.8)'];
+const gradientStyle = [
+  'rgba(0, 0, 0, 0)',
+  'rgba(0, 0, 0, 0.2)',
+  'rgba(0, 0, 0, 0.6)',
+  'rgba(0, 0, 0, 0.9)',
+];
 
 const styles = StyleSheet.create({
-  frame: {
+  container: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     justifyContent: 'center',
@@ -86,7 +91,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
 
-  cardInner: {
+  content: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     backgroundColor: colors.grey,
@@ -107,14 +112,13 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    height: '55%',
+    height: '45%',
   },
 
-  titleOver: {
+  title: {
     ...typography.h3,
     position: 'absolute',
     left: 10,
-    right: 10,
     bottom: 10,
     color: colors.white,
   },
