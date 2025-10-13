@@ -1,6 +1,7 @@
 import { render, fireEvent } from '@testing-library/react-native';
 import MediaRail from '../components/MediaRail';
 import type { MediaItem } from '@domain/media';
+import { NavigationContainer } from '@react-navigation/native';
 
 const ITEMS: MediaItem[] = [
   {
@@ -23,7 +24,9 @@ test('MediaRail renders and calls onRowFocus when a card receives focus', async 
   const onRowFocus = jest.fn();
 
   const { findByText } = render(
-    <MediaRail title={TITLE} onRowFocus={onRowFocus} />,
+    <NavigationContainer>
+      <MediaRail title="Trending Now" onRowFocus={onRowFocus} />
+    </NavigationContainer>,
   );
 
   await findByText(TITLE);
