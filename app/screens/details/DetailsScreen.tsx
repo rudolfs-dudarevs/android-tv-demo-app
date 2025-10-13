@@ -6,11 +6,11 @@ import type { RouteProp } from '@react-navigation/native';
 import type { RootNavParams } from '@domain/navigation';
 import { colors } from '@theme/colors';
 import { typography } from '@theme/typography';
-import Button from '@ui/button/Button';
+import { Button } from '@ui/button';
 
 type DetailsRoute = RouteProp<RootNavParams, 'Details'>;
 
-export default function DetailsScreen() {
+export function DetailsScreen() {
   const { params } = useRoute<DetailsRoute>();
   const navigation = useNavigation();
 

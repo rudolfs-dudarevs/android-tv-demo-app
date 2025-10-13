@@ -8,7 +8,7 @@ type Props = {
   onPress: () => void;
 };
 
-export default function Button({ label, onPress }: Props) {
+export function Button({ label, onPress }: Props) {
   const [isFocused, setFocused] = useState(false);
 
   return (

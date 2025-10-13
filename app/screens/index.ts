@@ -1,1 +1,2 @@
-export { default as HomeScreen } from './home/HomeScreen';
+export { HomeScreen } from './home/HomeScreen';
+export { DetailsScreen } from './details/DetailsScreen';

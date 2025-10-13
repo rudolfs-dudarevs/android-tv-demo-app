@@ -1,7 +1,6 @@
 import { createStaticNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { HomeScreen } from './screens';
-import DetailsScreen from './screens/details/DetailsScreen';
+import { HomeScreen, DetailsScreen } from './screens';
 
 const RootNav = createNativeStackNavigator({
   screenOptions: { headerShown: false },
