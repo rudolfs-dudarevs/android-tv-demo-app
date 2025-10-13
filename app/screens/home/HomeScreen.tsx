@@ -5,7 +5,7 @@ import { Section } from './types';
 import { colors } from '@theme/colors';
 import { fetchSections } from './api';
 
-export default function HomeScreen() {
+export function HomeScreen() {
   const [sections, setSections] = useState<Section[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<FlatList<Section>>(null);
