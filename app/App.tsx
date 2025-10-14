@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import AppNavigation from './navigation';
+import AppNavigation from './AppNavigation';
 
 export default function App() {
   return (

@@ -1,4 +1,10 @@
 {
   "name": "TetAndroidTVDemo",
-  "displayName": "Tet - Android TV Demo"
+  "displayName": "Tet - Android TV Demo",
+  "android": {
+    "package": "com.anonymous.tetandroidtvdemo"
+  },
+  "ios": {
+    "bundleIdentifier": "com.anonymous.tetandroidtvdemo"
+  }
 }
