@@ -1,3 +1,8 @@
+# Prerequisites
+
+1. Node 18+ and Yarn
+2. Android Studio (with SDKs + Android TV system image)
+
 ## Environment setup
 
 To run this project locally, you will need to follow these instructions
@@ -11,17 +16,17 @@ To run this project locally, you will need to follow these instructions
    - **Image:** **Google APIs ARM 64 v8a System Image** (for M-series Macs)
 6. Name the device
 
-## Step 1: Start dev server
+## Step 1: Install dependancies
 
-To start the Metro dev server, run the following command from the root of the project:
+Run the following command from the root of the project:
 
 ```sh
-yarn start
+yarn
 ```
 
 ## Step 2: Build and run app in emulator
 
-With Metro running, open a new terminal window from the root of the project and run the following command to launch the app in Android emulator:
+From the same folder run the following command to compile the code and launch the dev server and the app in Android emulator:
 
 ```sh
 yarn android
@@ -37,7 +42,7 @@ yarn test
 
 ### Library selection
 
-For this demo project I intentionally kept the stack as bare React Native as possible. This is my first React Native project and I wanted to learn the platform primitives without extra abstractions. The libraries added to the project were necessary to deliver the assignment in a reasonable time frame and match the followin critra:
+The libraries added to the project were necessary to deliver the assignment in a reasonable time frame and match the followin critra:
 
 **Battle tested** - widely used in production.
 
@@ -48,6 +53,8 @@ For this demo project I intentionally kept the stack as bare React Native as pos
 ### Used libraries
 
 This is not a full dependency list but just few libraries that directly impact user experience and feature development.
+
+**expo** - framework and tooling around React Native. Required by some libraries and improves DX.
 
 **react-navigation/native**  
  Used for screen-to-screen flow (e.g., Home → Details → Player).
@@ -60,7 +67,7 @@ This is not a full dependency list but just few libraries that directly impact u
 
 ## Limitations and trade-offs
 
-**No Expo** - lthough Expo is recommended for new React Native projects, this app uses bare React Native for learning purposes. The trade-off is losing Expo's out of the box ready utilities, integrations and developer experience.
+**Migrated to Expo** - project started as bare bones React Native for the learning purposes. Refactoring to use Expo was done just in the scope of being able to use a spatial navigation library, so many parts of the App like routing still need refactoring.
 
 **Focus navigation** - the app relies on Android’s default DPAD focus wiht `Pressable` focus events. This works but default focus sometimes behaves unpredictably when navigating between media posters or sections. I suspect that a simple **grid** is a better choice if native focus system has to be used than the rails. The current solution to the bad user experience while navigating with focus would be a spatial navigation library.
 
@@ -69,5 +76,6 @@ This is not a full dependency list but just few libraries that directly impact u
 - Implement loading states
 - Implement friendly error notifications
 - Add a spatial navigation library (e.g., https://github.com/bamlab/react-tv-space-navigation)
+- Refactor code after migration to Expo and implement Expo recommendations (e.g., Expo Router)
 - Fix Back button in the video player so it reappears on interaction
 - Build custom video player controls

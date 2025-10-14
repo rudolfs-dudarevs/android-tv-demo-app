@@ -1,5 +1,5 @@
 import { render, fireEvent } from '@testing-library/react-native';
-import AppNavigation from '../navigation';
+import AppNavigation from '../AppNavigation';
 import type { MediaItem } from '@domain/media';
 
 const SECTION = { key: 's1', title: 'Trending Now' };
