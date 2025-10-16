@@ -1,5 +1,5 @@
-import React, { useRef, useCallback, useEffect } from 'react';
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { forwardRef, Ref, useCallback, useEffect, useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
 import MediaCard from './MediaCard';
 import {
   CARD_HEIGHT,
@@ -15,18 +15,17 @@ import { typography } from '@theme/typography';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootNavParams } from '@domain/navigation';
+import {
+  SpatialNavigationView,
+  SpatialNavigationVirtualizedList,
+} from 'react-tv-space-navigation';
 
-type Props = {
-  title: string;
-  onRowFocus: () => void;
-};
+type Props = { title: string };
 
-export default function MediaRail({ title, onRowFocus }: Props) {
-  const listRef = useRef<FlatList<MediaItem>>(null);
+function MediaRailImpl({ title }: Props, ref: Ref<View>) {
   const navigation = useNavigation<NativeStackNavigationProp<RootNavParams>>();
-
-  const [mediaItems, setMediaItems] = React.useState<MediaItem[] | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
+  const [mediaItems, setMediaItems] = useState<MediaItem[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadMediaItems() {
@@ -41,74 +40,61 @@ export default function MediaRail({ title, onRowFocus }: Props) {
     loadMediaItems();
   }, []);
 
-  const scrollToIndex = useCallback((index: number, animated = true) => {
-    listRef.current?.scrollToIndex({
-      index,
-      animated,
-      viewPosition: 0,
-      viewOffset: LEFT_GUTTER,
-    });
-  }, []);
+  const renderItem = useCallback(
+    ({ item }: { item: MediaItem }) => (
+      <MediaCard
+        item={item}
+        onSelect={() => navigation.navigate('Details', { item })}
+      />
+    ),
+    [navigation],
+  );
 
-  const getItemLayout = (
-    _data: ArrayLike<MediaItem> | null | undefined,
-    index: number,
-  ) => ({
-    length: CARD_WIDTH + GAP,
-    offset: LEFT_GUTTER + index * (CARD_WIDTH + GAP),
-    index,
-  });
+  const ITEM_SIZE = CARD_WIDTH + GAP;
 
-  // TODO: Show better error
   if (error) return <Text>{error}</Text>;
-  // TODO: Implement a loading state component
   if (!mediaItems) return <Text>Loading...</Text>;
 
   return (
-    <View style={styles.container}>
+    <View ref={ref} style={[styles.container, { height: ROW_HEIGHT }]}>
       <Text style={styles.title}>{title}</Text>
-      <FlatList
-        ref={listRef}
-        horizontal
-        data={mediaItems}
-        keyExtractor={item => item.id}
-        getItemLayout={getItemLayout}
-        contentContainerStyle={contentContainerStyle}
-        showsHorizontalScrollIndicator={false}
-        initialNumToRender={8}
-        maxToRenderPerBatch={8}
-        // TODO: Add a fallback component to render if data is missing
-        // istEmptyComponent={}
-        renderItem={({ item, index }) => (
-          <MediaCard
-            item={item}
-            onFocused={() => {
-              scrollToIndex(index);
-              onRowFocus();
-            }}
-            onPress={() => navigation.navigate('Details', { item })}
-          />
-        )}
-      />
+      <SpatialNavigationView direction="horizontal">
+        <SpatialNavigationVirtualizedList
+          data={mediaItems}
+          renderItem={({ item }) => renderItem({ item })}
+          itemSize={ITEM_SIZE}
+          orientation="horizontal"
+          additionalItemsRendered={4}
+          style={{
+            paddingLeft: LEFT_GUTTER,
+            paddingRight: LEFT_GUTTER,
+            paddingTop: PADDING_Y,
+            paddingBottom: PADDING_Y,
+          }}
+        />
+      </SpatialNavigationView>
     </View>
   );
 }
 
-const verticalPadding = (FOCUSED_CARD_HEIGHT - CARD_HEIGHT) / 2;
-
-const contentContainerStyle = {
-  paddingLeft: LEFT_GUTTER,
-  paddingRight: LEFT_GUTTER,
-  paddingTop: verticalPadding,
-  paddingBottom: verticalPadding,
-};
+const PADDING_Y = (FOCUSED_CARD_HEIGHT - CARD_HEIGHT) / 2;
+const TITLE_MARGIN_BOTTOM = 12;
+export const ROW_HEIGHT =
+  FOCUSED_CARD_HEIGHT + typography.h1.lineHeight + TITLE_MARGIN_BOTTOM;
 
 const styles = StyleSheet.create({
-  container: { paddingTop: 36, paddingBottom: 8 },
+  container: {
+    marginTop: 24,
+    marginBottom: 16,
+    backgroundColor: 'transparent',
+  },
   title: {
     ...typography.h1,
     color: colors.white,
     marginLeft: LEFT_GUTTER,
-    marginBottom: 12,
+    marginBottom: TITLE_MARGIN_BOTTOM,
   },
 });
+
+const MediaRail = forwardRef<View, Props>(MediaRailImpl);
+export default MediaRail;

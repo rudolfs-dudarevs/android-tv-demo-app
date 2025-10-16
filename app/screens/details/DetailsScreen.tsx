@@ -1,59 +1,89 @@
 import React from 'react';
 import { View, Text, StyleSheet, ImageBackground } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import {
+  useRoute,
+  useNavigation,
+  useIsFocused,
+} from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
 import type { RootNavParams } from '@domain/navigation';
 import { colors } from '@theme/colors';
 import { typography } from '@theme/typography';
 import { Button } from '@ui/button';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import {
+  DefaultFocus,
+  SpatialNavigationFocusableView,
+  SpatialNavigationRoot,
+  SpatialNavigationView,
+} from 'react-tv-space-navigation';
 
 type DetailsRoute = RouteProp<RootNavParams, 'Details'>;
 
 export function DetailsScreen() {
   const { params } = useRoute<DetailsRoute>();
   const navigation = useNavigation<NativeStackNavigationProp<RootNavParams>>();
-
+  const isFocused = useIsFocused();
   const { item } = params;
 
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        source={{ uri: item.thumbnail }}
-        resizeMode="cover"
-        style={StyleSheet.absoluteFill}
-      >
-        <LinearGradient
-          colors={gradientStyle}
-          locations={[0, 0.35, 0.7, 1]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
+    <SpatialNavigationRoot isActive={isFocused}>
+      <View style={styles.container}>
+        <ImageBackground
+          source={{ uri: item.thumbnail }}
+          resizeMode="cover"
           style={StyleSheet.absoluteFill}
-        />
-      </ImageBackground>
-
-      <View style={styles.content}>
-        <Text style={[styles.title]} numberOfLines={2}>
-          {item.title}
-        </Text>
-        {!!item.description && (
-          <Text style={[styles.description]} numberOfLines={6}>
-            {item.description}
-          </Text>
-        )}
-
-        <View style={styles.actions}>
-          <Button
-            label="Play"
-            onPress={() => {
-              navigation.navigate('Player', { item });
-            }}
+        >
+          <LinearGradient
+            colors={gradientStyle}
+            locations={[0, 0.35, 0.7, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={StyleSheet.absoluteFill}
           />
-          <Button label="Back" onPress={() => navigation.goBack()} />
+        </ImageBackground>
+
+        <View style={styles.content}>
+          <Text style={[styles.title]} numberOfLines={2}>
+            {item.title}
+          </Text>
+          {!!item.description && (
+            <Text style={[styles.description]} numberOfLines={6}>
+              {item.description}
+            </Text>
+          )}
+
+          <SpatialNavigationView direction="horizontal" style={styles.actions}>
+            <DefaultFocus>
+              <SpatialNavigationFocusableView
+                onSelect={() => navigation.navigate('Player', { item })}
+              >
+                {({ isFocused }) => (
+                  <Button
+                    label="Play"
+                    isFocused={isFocused}
+                    onPress={() => navigation.navigate('Player', { item })}
+                  />
+                )}
+              </SpatialNavigationFocusableView>
+            </DefaultFocus>
+
+            <SpatialNavigationFocusableView
+              onSelect={() => navigation.goBack()}
+            >
+              {({ isFocused }) => (
+                <Button
+                  label="Back"
+                  isFocused={isFocused}
+                  onPress={() => navigation.goBack()}
+                />
+              )}
+            </SpatialNavigationFocusableView>
+          </SpatialNavigationView>
         </View>
       </View>
-    </View>
+    </SpatialNavigationRoot>
   );
 }
 

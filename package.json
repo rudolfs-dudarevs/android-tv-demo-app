@@ -16,10 +16,12 @@
     "expo": "~54.0.0",
     "react": "19.1.0",
     "react-native": "0.81.4",
+    "react-native-keyevent": "^0.3.2",
     "react-native-linear-gradient": "2.8.3",
     "react-native-safe-area-context": "5.6.1",
     "react-native-screens": "4.16.0",
-    "react-native-video": "6.17.0"
+    "react-native-video": "6.17.0",
+    "react-tv-space-navigation": "^6.0.0-beta1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -35,6 +37,7 @@
     "@testing-library/jest-native": "latest",
     "@testing-library/react-native": "latest",
     "@types/jest": "29.5.14",
+    "@types/node": "^24.7.2",
     "@types/react": "19.1.10",
     "@types/react-test-renderer": "19.1.0",
     "babel-plugin-module-resolver": "5.0.2",

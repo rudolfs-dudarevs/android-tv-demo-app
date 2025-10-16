@@ -1546,6 +1546,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@bam.tech/lrud@npm:^8.0.2":
+  version: 8.0.2
+  resolution: "@bam.tech/lrud@npm:8.0.2"
+  dependencies:
+    mitt: 3.0.1
+  checksum: 699dde408a801521e34a7721e520a4178c824abb9ea525d16939cb0d0acae9ffc4024b0d0492259558bcf22dc6bd62f5387af3d776135565949fd020a380b4e9
+  languageName: node
+  linkType: hard
+
 "@bcoe/v8-coverage@npm:^0.2.3":
   version: 0.2.3
   resolution: "@bcoe/v8-coverage@npm:0.2.3"
@@ -3262,7 +3271,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*":
+"@types/node@npm:*, @types/node@npm:^24.7.2":
   version: 24.7.2
   resolution: "@types/node@npm:24.7.2"
   dependencies:
@@ -3521,6 +3530,7 @@ __metadata:
     "@testing-library/jest-native": latest
     "@testing-library/react-native": latest
     "@types/jest": 29.5.14
+    "@types/node": ^24.7.2
     "@types/react": 19.1.10
     "@types/react-test-renderer": 19.1.0
     babel-plugin-module-resolver: 5.0.2
@@ -3531,11 +3541,13 @@ __metadata:
     prettier: 2.8.8
     react: 19.1.0
     react-native: 0.81.4
+    react-native-keyevent: ^0.3.2
     react-native-linear-gradient: 2.8.3
     react-native-safe-area-context: 5.6.1
     react-native-screens: 4.16.0
     react-native-video: 6.17.0
     react-test-renderer: 19.1.0
+    react-tv-space-navigation: ^6.0.0-beta1
     typescript: 5.9.3
   languageName: unknown
   linkType: soft
@@ -7816,6 +7828,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lodash.uniqueid@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "lodash.uniqueid@npm:4.0.1"
+  checksum: f8a66b34c2a8df74aeab22a018c9247c96346dc449506278e6f651030166b74959a4f8e6fae60d392a4c00a40758677547b6e969e4cb6893d8fcd1cb0d2b4ba1
+  languageName: node
+  linkType: hard
+
 "lodash@npm:^4.17.21":
   version: 4.17.21
   resolution: "lodash@npm:4.17.21"
@@ -8597,6 +8616,13 @@ __metadata:
   dependencies:
     minipass: ^7.1.2
   checksum: a15e6f0128f514b7d41a1c68ce531155447f4669e32d279bba1c1c071ef6c2abd7e4d4579bb59ccc2ed1531346749665968fdd7be8d83eb6b6ae2fe1f3d370a7
+  languageName: node
+  linkType: hard
+
+"mitt@npm:3.0.1":
+  version: 3.0.1
+  resolution: "mitt@npm:3.0.1"
+  checksum: b55a489ac9c2949ab166b7f060601d3b6d893a852515ae9eca4e11df01c013876df777ea109317622b5c1c60e8aae252558e33c8c94e14124db38f64a39614b1
   languageName: node
   linkType: hard
 
@@ -9502,6 +9528,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-keyevent@npm:^0.3.2":
+  version: 0.3.2
+  resolution: "react-native-keyevent@npm:0.3.2"
+  peerDependencies:
+    react-native: ">=0.30"
+  checksum: 6d7184ed8321292d54caaab510b9d5b34c022e059580c9dda52c97c68df15ade0a0b05b4adabcb4bff6864dafe26f41db7b5c91b140a63ffe5a0039c55b0f88e
+  languageName: node
+  linkType: hard
+
 "react-native-linear-gradient@npm:2.8.3":
   version: 2.8.3
   resolution: "react-native-linear-gradient@npm:2.8.3"
@@ -9612,6 +9647,16 @@ __metadata:
   peerDependencies:
     react: ^19.1.0
   checksum: e060239f8fbfbe54c2fa0e1d7a9eb1ee77787b0b29fd75ba6170dc22cd637c3a9052a82285db6be5a269309a65b8e8c40ddc8103620fbe1652cce693fd608acc
+  languageName: node
+  linkType: hard
+
+"react-tv-space-navigation@npm:^6.0.0-beta1":
+  version: 6.0.0-beta1
+  resolution: "react-tv-space-navigation@npm:6.0.0-beta1"
+  dependencies:
+    "@bam.tech/lrud": ^8.0.2
+    lodash.uniqueid: ^4.0.1
+  checksum: 6d4caa1250fbefc5fa9a1e84531aa1c588e0b95f5a0cbaee5dcf9ef1e0a3f5602b792615044da5442318ce4783d1a15d03d9965c5e6c5db55d4fa72ec45cb2b9
   languageName: node
   linkType: hard
 

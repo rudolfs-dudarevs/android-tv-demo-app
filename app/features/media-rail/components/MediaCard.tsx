@@ -1,10 +1,10 @@
-import React from 'react';
+import { useEffect, useRef } from 'react';
 import {
   Animated,
   ImageBackground,
-  Pressable,
   StyleSheet,
   Text,
+  View,
 } from 'react-native';
 import { MediaItem } from '@domain/media';
 import {
@@ -17,47 +17,35 @@ import {
 import { colors } from '@theme/colors';
 import LinearGradient from 'react-native-linear-gradient';
 import { typography } from '@theme/typography';
+import { SpatialNavigationFocusableView } from 'react-tv-space-navigation';
 
 type Props = {
   item: MediaItem;
-  onFocused: () => void;
-  onPress: () => void;
+  onSelect: () => void;
 };
 
-export default function ContentCard({ item, onFocused, onPress }: Props) {
-  const scale = React.useRef(new Animated.Value(1)).current;
-  const [isFocused, setFocused] = React.useState(false);
-
-  React.useEffect(() => {
-    Animated.spring(scale, {
-      toValue: isFocused ? FOCUSED_CARD_SCALE : DEFAULT_CARD_SCALE,
-      useNativeDriver: true,
-      friction: 8,
-      tension: 120,
-    }).start();
-  }, [isFocused, scale]);
+function CardContent({
+  isFocused,
+  item,
+  scale,
+  animateTo,
+}: {
+  isFocused: boolean;
+  item: MediaItem;
+  scale: Animated.Value;
+  animateTo: (to: number) => void;
+}) {
+  useEffect(() => {
+    animateTo(isFocused ? FOCUSED_CARD_SCALE : DEFAULT_CARD_SCALE);
+  }, [isFocused, animateTo]);
 
   return (
-    <Pressable
-      focusable
-      onFocus={() => {
-        setFocused(true);
-        onFocused();
-      }}
-      onBlur={() => setFocused(false)}
-      onPress={onPress}
-      style={[styles.container]}
-    >
+    <View style={styles.container}>
       <Animated.View style={[styles.content, { transform: [{ scale }] }]}>
         <ImageBackground
           source={{ uri: item.thumbnail }}
           resizeMode="cover"
-          style={[
-            styles.poster,
-            {
-              borderWidth: isFocused ? 4 : 0,
-            },
-          ]}
+          style={[styles.poster, { borderWidth: isFocused ? 4 : 0 }]}
         >
           <LinearGradient
             colors={gradientStyle}
@@ -71,7 +59,39 @@ export default function ContentCard({ item, onFocused, onPress }: Props) {
           </Text>
         </ImageBackground>
       </Animated.View>
-    </Pressable>
+    </View>
+  );
+}
+
+export default function MediaCard({ item, onSelect }: Props) {
+  const scale = useRef(new Animated.Value(DEFAULT_CARD_SCALE)).current;
+
+  const animateTo = (toValue: number) =>
+    Animated.spring(scale, {
+      toValue,
+      useNativeDriver: true,
+      friction: 8,
+      tension: 120,
+    }).start();
+
+  return (
+    <SpatialNavigationFocusableView
+      onBlur={() => {
+        animateTo(DEFAULT_CARD_SCALE);
+      }}
+      onSelect={() => {
+        onSelect();
+      }}
+    >
+      {({ isFocused }) => (
+        <CardContent
+          isFocused={isFocused}
+          item={item}
+          scale={scale}
+          animateTo={animateTo}
+        />
+      )}
+    </SpatialNavigationFocusableView>
   );
 }
 

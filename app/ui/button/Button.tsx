@@ -5,17 +5,13 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 type Props = {
   label: string;
+  isFocused: boolean;
   onPress: () => void;
 };
 
-export function Button({ label, onPress }: Props) {
-  const [isFocused, setFocused] = useState(false);
-
+export function Button({ label, isFocused, onPress }: Props) {
   return (
     <Pressable
-      focusable
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
       onPress={onPress}
       style={[styles.button, isFocused && styles.focused]}
     >
