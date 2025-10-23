@@ -9,7 +9,8 @@
       "@theme/*": ["./app/theme/*"],
       "@lib/*": ["./app/lib/*"],
       "@mock/*": ["./app/mock/*"],
-      "@ui/*": ["./app/ui/*"]
+      "@ui/*": ["./app/ui/*"],
+      "@hooks/*": ["./app/hooks/*"]
     }
   }
 }

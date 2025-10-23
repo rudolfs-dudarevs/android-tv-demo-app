@@ -25,7 +25,7 @@ test('MediaRail renders and calls onRowFocus when a card receives focus', async 
 
   const { findByText } = render(
     <NavigationContainer>
-      <MediaRail title="Trending Now" onRowFocus={onRowFocus} />
+      <MediaRail title="Trending Now" />
     </NavigationContainer>,
   );
 

@@ -1,6 +1,5 @@
 import { colors } from '@theme/colors';
 import { typography } from '@theme/typography';
-import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 type Props = {

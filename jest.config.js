@@ -8,4 +8,7 @@ module.exports = {
       '|@react-navigation' +
       ')/)',
   ],
+  moduleNameMapper: {
+    '^react-native-keyevent$': '<rootDir>/__mocks__/react-native-keyevent.js',
+  },
 };

@@ -12,16 +12,13 @@ const ITEM: MediaItem = {
 };
 
 test('MediaCard renders title and triggers onFocused on focus', () => {
-  const onFocused = jest.fn();
-  const onPress = jest.fn();
+  const onSelect = jest.fn();
 
-  const { getByText } = render(
-    <MediaCard item={ITEM} onFocused={onFocused} onPress={onPress} />,
-  );
+  const { getByText } = render(<MediaCard item={ITEM} onSelect={onSelect} />);
 
   const title = getByText(ITEM.title);
   expect(title).toBeTruthy();
 
   fireEvent(title, 'focus');
-  expect(onFocused).toHaveBeenCalled();
+  expect(onSelect).toHaveBeenCalled();
 });

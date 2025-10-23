@@ -1,1 +1,1 @@
-export const HIDE_DELAY_MS = 5000;
+export const HIDE_DELAY_MS = 3000;

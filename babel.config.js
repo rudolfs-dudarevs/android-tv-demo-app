@@ -12,6 +12,7 @@ module.exports = {
           '@lib': './app/lib',
           '@mock': './app/mock',
           '@ui': './app/ui',
+          '@hooks': './app/hooks',
         },
         extensions: ['.ts', '.tsx', '.json'],
       },
